@@ -29,6 +29,10 @@ import SideBar from './SideBar.vue'
       padding: 20px;
       background-color: #fff;
       min-height: calc(100% - 74px);
+      
+      @media (max-width: 768px) {
+        padding: 10px;
+      }
     }
   }
 }

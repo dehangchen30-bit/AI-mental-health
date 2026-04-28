@@ -145,12 +145,12 @@ const handleDelete = async (row) => {
         </template>
       </el-table-column>
       <el-table-column prop="diaryDate" label="记录日期" width="100" />
-      <el-table-column prop="moodScore" label="情绪评分" width="150">
+      <el-table-column prop="moodScore" label="情绪评分" width="100">
         <template #default="scope">
           <el-rate :model-value="scope.row.moodScore" :max="10" disabled />
         </template>
       </el-table-column>
-      <el-table-column label="生活指标" width="120">
+      <el-table-column label="生活指标" width="100">
         <template #default="scope">
           <div>
             <p>睡眠：{{ scope.row.sleepQuality }} / 5</p>
@@ -158,9 +158,9 @@ const handleDelete = async (row) => {
           </div>
         </template>
       </el-table-column>
-      <el-table-column prop="emotionTriggers" label="情绪触发因素" width="150" />
-      <el-table-column prop="diaryContent" label="日志内容" width="150" />
-      <el-table-column label="操作" width="230" fixed="right">
+      <el-table-column prop="emotionTriggers" label="情绪触发因素" />
+      <el-table-column prop="diaryContent" label="日志内容" />
+      <el-table-column label="操作" width="150">
         <template #default="scope">
           <el-button @click="viewSessionDetail(scope.row)" text type="primary">详情</el-button>
           <el-button @click="handleDelete(scope.row)" text type="danger">删除</el-button>

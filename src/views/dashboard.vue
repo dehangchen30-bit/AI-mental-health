@@ -411,7 +411,7 @@ onMounted(() => {
 <template>
   <div class="dashboard-container">
     <el-row :gutter="20">
-      <el-col :span="6">
+      <el-col :span="6" :xs="12" :sm="12" :md="6" :lg="6" :xl="6">
         <el-card v-if="aiData.systemOverview">
           <div class="card-content">
             <div class="avatar users">
@@ -425,7 +425,7 @@ onMounted(() => {
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="6" :xs="12" :sm="12" :md="6" :lg="6" :xl="6">
         <el-card v-if="aiData.systemOverview">
           <div class="card-content">
             <div class="avatar like">
@@ -439,7 +439,7 @@ onMounted(() => {
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="6" :xs="12" :sm="12" :md="6" :lg="6" :xl="6">
         <el-card v-if="aiData.systemOverview">
           <div class="card-content">
             <div class="avatar comments">
@@ -453,7 +453,7 @@ onMounted(() => {
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="6" :xs="12" :sm="12" :md="6" :lg="6" :xl="6">
         <el-card v-if="aiData.systemOverview">
           <div class="card-content">
             <div class="avatar smile">
@@ -469,7 +469,7 @@ onMounted(() => {
       </el-col>
     </el-row>
     <el-row style="margin-top: 20px;" :gutter="20">
-      <el-col :span="12">
+      <el-col :span="12" :xs="24" :sm="24" :md="12" :lg="12" :xl="12">
         <el-card style="width: 100%;">
           <template #header>
             <div class="card-header">情绪趋势分析</div>
@@ -479,7 +479,7 @@ onMounted(() => {
           </div>
         </el-card>
       </el-col>
-      <el-col :span="12">
+      <el-col :span="12" :xs="24" :sm="24" :md="12" :lg="12" :xl="12">
         <el-card style="width: 100%;">
           <template #header>
             <div class="card-header">咨询会话统计</div>
@@ -598,6 +598,59 @@ onMounted(() => {
           font-weight: 600;
           color: #2c3e50;
         }
+      }
+    }
+  }
+
+  // 响应式样式
+  @media (max-width: 768px) {
+    .card-content {
+      .avatar {
+        width: 50px;
+        height: 50px;
+      }
+
+      .info {
+        .title {
+          font-size: 12px;
+        }
+
+        .number {
+          font-size: 20px;
+        }
+
+        .subtitle-title {
+          font-size: 10px;
+        }
+      }
+    }
+
+    .chart-content {
+      padding: 10px;
+      height: 250px;
+
+      .consultation-stats {
+        .stat-item {
+          .stat-label {
+            font-size: 10px;
+          }
+
+          .stat-value {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .card-content {
+      flex-direction: column;
+      text-align: center;
+
+      .avatar {
+        margin-right: 0;
+        margin-bottom: 10px;
       }
     }
   }
